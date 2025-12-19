@@ -1,0 +1,11 @@
+TextureCube skyMap : register(t0);
+SamplerState skySampler : register(s0);
+struct PS_IN
+{
+    float4 pos : SV_POSITION;
+    float3 dir : TEXCOORD0;
+};
+float4 main(PS_IN input) : SV_TARGET
+{
+    return skyMap.Sample(skySampler, normalize(input.dir));
+}

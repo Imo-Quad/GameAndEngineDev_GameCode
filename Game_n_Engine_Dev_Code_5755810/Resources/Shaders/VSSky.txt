@@ -1,0 +1,32 @@
+cbuffer staticMeshBuffer : register(b0)
+{
+    float4x4 VP;
+    float4x4 W;
+};
+struct VS_IN
+{
+    float3 pos : POSITION;
+};
+struct VS_OUT
+{
+    float4 pos : SV_POSITION;
+    float3 dir : TEXCOORD0;
+};
+VS_OUT main(VS_IN input)
+{
+    VS_OUT o;
+
+    // Remove translation from VP (camera stays at center)
+    float4x4 vpNoTranslation = VP;
+    vpNoTranslation._41 = 0;
+    vpNoTranslation._42 = 0;
+    vpNoTranslation._43 = 0;
+
+    float4 worldPos = mul(float4(input.pos, 1.0f), W);
+    o.pos = mul(worldPos, vpNoTranslation);
+
+    // Direction comes from cube position
+    o.dir = input.pos;
+
+    return o;
+}
